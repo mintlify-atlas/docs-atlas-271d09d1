@@ -1,133 +1,77 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
-icon: 'star'
+title: "Pi: minimal, extensible coding agent"
+description: "Pi is a minimal terminal coding agent. Extend it with TypeScript extensions, skills, and packages — or embed its LLM and agent libraries in your own apps."
 ---
 
-## Setting up
+Pi is a minimal terminal coding agent. Instead of baking in opinionated features, Pi gives you a powerful core and a rich extension system — so you shape it to fit how you work, not the other way around.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Install Pi and run your first coding session in under a minute
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Providers & Models" icon="server" href="/providers">
+    Connect to Anthropic, OpenAI, Google, Bedrock, and 20+ more providers
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Interactive Mode" icon="terminal" href="/interactive-mode">
+    Learn the TUI interface, commands, keyboard shortcuts, and message queue
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Extensions" icon="puzzle-piece" href="/extensions">
+    Build custom tools, commands, UI components, and event handlers in TypeScript
   </Card>
-</Columns>
+  <Card title="SDK" icon="code" href="/sdk">
+    Embed Pi's agent capabilities directly in your own Node.js application
+  </Card>
+  <Card title="pi-ai Library" icon="brain" href="/libraries/llm-api">
+    Unified multi-provider LLM API with streaming, tool calling, and OAuth
+  </Card>
+</CardGroup>
 
-## Create beautiful pages
+## What is Pi?
 
-Everything you need to create world-class documentation.
+Pi runs as an interactive TUI coding agent — you type, the model reads your codebase, calls tools, and produces results. It ships with four built-in tools (`read`, `write`, `edit`, `bash`) and four run modes:
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+- **Interactive** — Full TUI with session history, branching, and model cycling
+- **Print** — Non-interactive: send a prompt, get a response, exit
+- **JSON** — Stream all events as newline-delimited JSON
+- **RPC** — JSON-RPC over stdin/stdout for subprocess integration
 
-## Make your content agent ready
+<Steps>
+  <Step title="Install Pi">
+    ```bash
+    curl -fsSL https://pi.dev/install.sh | sh
+    ```
+    Or with npm: `npm install -g @earendil-works/pi-coding-agent`
+  </Step>
+  <Step title="Set an API key">
+    ```bash
+    export ANTHROPIC_API_KEY=sk-ant-...
+    ```
+    Or authenticate interactively with `/login` after launch.
+  </Step>
+  <Step title="Start coding">
+    ```bash
+    pi
+    ```
+    Then describe what you want — Pi reads files, runs commands, and edits code.
+  </Step>
+</Steps>
 
-Make your docs work for humans and AI agents alike.
+## The Pi ecosystem
 
-<Columns cols={2}>
-  <Card
-    title="Prompt component"
-    icon="robot"
-    href="/agent-ready/prompt"
-  >
-    Embed shareable AI prompts readers can copy or open in Cursor.
-  </Card>
-  <Card
-    title="Visibility"
-    icon="eye"
-    href="/agent-ready/visibility"
-  >
-    Show different content to humans and agents reading your docs.
-  </Card>
-  <Card
-    title="Contextual menu"
-    icon="bolt"
-    href="/agent-ready/contextual"
-  >
-    Give readers one-click access to Claude, ChatGPT, Cursor, and more.
-  </Card>
-  <Card
-    title="AI coding tools"
-    icon="wand-magic-sparkles"
-    href="/ai-tools/claude-code"
-  >
-    Set up Claude Code, Cursor, or Windsurf with Mintlify's skill.
-  </Card>
-</Columns>
+Pi is a monorepo. The `pi` CLI is built on top of three libraries you can use independently:
 
-## Need inspiration?
+<CardGroup cols={3}>
+  <Card title="pi-ai" icon="bolt" href="/libraries/llm-api">
+    Unified LLM API across 20+ providers with streaming, tool calling, thinking/reasoning, and OAuth
+  </Card>
+  <Card title="pi-agent-core" icon="gears" href="/libraries/agent-core">
+    Stateful agent runtime with tool execution, event streaming, and parallel tool calling
+  </Card>
+  <Card title="pi-coding-agent SDK" icon="laptop-code" href="/sdk">
+    Full SDK for embedding the coding agent in your own app, with session management and extension support
+  </Card>
+</CardGroup>
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+## Philosophy
+
+Pi is aggressively minimal by design. Features like sub-agents, plan mode, MCP, and permission popups are deliberately absent from the core — you build them via [extensions](/extensions) or install a community [pi package](/packages). This keeps Pi fast, auditable, and adaptable to your exact workflow.

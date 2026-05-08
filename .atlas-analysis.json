@@ -1,0 +1,99 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "Pi",
+  "projectDescription": "A minimal, extensible coding agent CLI with a unified multi-provider LLM API, agent runtime, TUI library, and web UI components.",
+  "theme": "luma",
+  "primaryColor": "#ffffff",
+  "lightColor": null,
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Pi Coding Agent",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "providers"
+            ]
+          },
+          {
+            "group": "Using Pi",
+            "pages": [
+              "interactive-mode",
+              "sessions",
+              "settings",
+              "context-files"
+            ]
+          },
+          {
+            "group": "Customization",
+            "pages": [
+              "extensions",
+              "skills",
+              "prompt-templates",
+              "themes",
+              "packages"
+            ]
+          },
+          {
+            "group": "Programmatic Usage",
+            "pages": [
+              "sdk",
+              "rpc"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Libraries",
+        "groups": [
+          {
+            "group": "pi-ai",
+            "pages": [
+              "libraries/llm-api",
+              "libraries/streaming",
+              "libraries/tools",
+              "libraries/providers-api",
+              "libraries/oauth"
+            ]
+          },
+          {
+            "group": "pi-agent-core",
+            "pages": [
+              "libraries/agent-core",
+              "libraries/agent-events",
+              "libraries/agent-tools"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Interactive coding agent CLI with TUI (terminal UI) and four run modes: interactive, print, JSON, and RPC",
+    "Extensible with TypeScript extensions, skills, prompt templates, themes, and pi packages",
+    "Unified multi-provider LLM API supporting 20+ providers (Anthropic, OpenAI, Google, Bedrock, etc.) with OAuth and API key auth",
+    "Stateful agent runtime with tool calling, event streaming, parallel/sequential execution, and steering/follow-up message queues",
+    "Session management with tree branching, compaction, and session format (JSONL)",
+    "SDK for embedding pi in custom applications, plus RPC mode for non-Node.js integrations",
+    "No MCP, no sub-agents, no plan mode by default — use extensions to build exactly what you need"
+  ],
+  "publicApiSurface": [
+    "pi [options] [@files...] [messages...] — CLI entry point",
+    "pi install / remove / update / list / config — package management commands",
+    "ExtensionAPI — extension factory API (registerTool, registerCommand, registerShortcut, on, etc.)",
+    "createAgentSession() — SDK factory for embedding agent sessions",
+    "createAgentSessionRuntime() — SDK runtime for session replacement flows",
+    "stream() / complete() — unified LLM streaming and completion API from @earendil-works/pi-ai",
+    "streamSimple() / completeSimple() — simplified LLM API with unified reasoning option",
+    "Agent class — stateful agent with tool execution from @earendil-works/pi-agent-core",
+    "agentLoop() / agentLoopContinue() — low-level agent loop from @earendil-works/pi-agent-core",
+    "getModel() / getModels() / getProviders() — model registry queries",
+    "AuthStorage / ModelRegistry — credential and model management from @earendil-works/pi-coding-agent",
+    "SessionManager — session file management (create, open, continueRecent, list)",
+    "loginAnthropic / loginOpenAICodex / loginGitHubCopilot — OAuth login from @earendil-works/pi-ai/oauth"
+  ]
+}

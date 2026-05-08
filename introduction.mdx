@@ -1,0 +1,76 @@
+---
+title: "Pi coding agent: overview and key concepts"
+description: "Pi is a minimal, extensible terminal coding agent. Learn what Pi ships with, how it's structured, and the philosophy behind its design."
+---
+
+Pi is a minimal terminal coding harness that adapts to your workflows, not the other way around. Instead of baking in opinionated features, Pi gives you a powerful core and a rich extension system — TypeScript [extensions](/extensions), [skills](/skills), [prompt templates](/prompt-templates), and [themes](/themes) — that you can bundle and share with others via [Pi Packages](/packages).
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Install Pi and run your first coding session in under a minute
+  </Card>
+  <Card title="Providers and models" icon="server" href="/providers">
+    Connect to Anthropic, OpenAI, Google, Bedrock, and 20+ more providers
+  </Card>
+  <Card title="Interactive mode" icon="terminal" href="/interactive-mode">
+    Learn the TUI interface, commands, keyboard shortcuts, and message queue
+  </Card>
+  <Card title="Extensions" icon="puzzle-piece" href="/extensions">
+    Build custom tools, commands, UI components, and event handlers in TypeScript
+  </Card>
+  <Card title="SDK" icon="code" href="/sdk">
+    Embed Pi's agent capabilities directly in your own Node.js application
+  </Card>
+  <Card title="pi-ai library" icon="brain" href="/libraries/llm-api">
+    Unified multi-provider LLM API with streaming, tool calling, and OAuth
+  </Card>
+</CardGroup>
+
+## What Pi ships with
+
+By default, Pi gives the model seven built-in tools:
+
+| Tool | Description |
+|------|-------------|
+| `read` | Read file contents |
+| `bash` | Run shell commands |
+| `edit` | Patch files in place |
+| `write` | Create or overwrite files |
+| `grep` | Search file contents |
+| `find` | Find files by name or pattern |
+| `ls` | List directory contents |
+
+<Note>
+Only `read`, `bash`, `edit`, and `write` are enabled by default. Use `--tools` to enable additional built-in tools, or `--no-builtin-tools` / `--no-tools` to control which tools are active.
+</Note>
+
+Pi runs in four modes:
+
+- **Interactive** — Full TUI with session history, branching, model cycling, and extension UI
+- **Print** — Non-interactive: send a prompt, get a response, exit (`-p`)
+- **JSON** — Stream all agent events as newline-delimited JSON (`--mode json`)
+- **RPC** — JSON-RPC over stdin/stdout for subprocess and process integration (`--mode rpc`)
+
+## Philosophy
+
+Pi is aggressively minimal by design. The core does one thing well: give a model tools and let it work. Features that other tools bake in are deliberately absent — and that's intentional.
+
+**No MCP.** Build CLI tools with READMEs (see [skills](/skills)), or write an extension that adds MCP support. The [rationale is explained here](https://mariozechner.at/posts/2025-11-02-what-if-you-dont-need-mcp/).
+
+**No sub-agents.** There are many ways to do this. Spawn Pi instances via tmux, build your own with [extensions](/extensions), or install a package that does it your way.
+
+**No plan mode.** Write plans to files, or build it with [extensions](/extensions), or install a package.
+
+**No permission popups.** Run in a container, or build your own confirmation flow with [extensions](/extensions) inline with your environment and security requirements.
+
+**No background bash.** Use tmux. Full observability, direct interaction.
+
+The result is a core that stays fast, auditable, and adaptable. Read the [full rationale](https://mariozechner.at/posts/2025-11-30-pi-coding-agent/) for more context.
+
+## Security and extension trust
+
+<Warning>
+Pi packages run with full system access. Extensions execute arbitrary code, and skills can instruct the model to perform any action including running executables. Always review source code before installing third-party packages.
+</Warning>
+
+Extensions and skills can be installed globally (`~/.pi/agent/`) or project-locally (`.pi/`). Use `pi config` to enable or disable individual extensions, skills, prompts, and themes after installation.

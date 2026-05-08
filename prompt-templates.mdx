@@ -1,0 +1,161 @@
+---
+title: "Prompt templates: reusable prompts for Pi"
+description: "Markdown files that expand into full prompts when you type /templatename in Pi's editor. Supports positional arguments, slicing, and argument-hint autocomplete."
+---
+
+Prompt templates are Markdown files that expand into full prompts. Type `/name` in the editor — where `name` is the filename without `.md` — and Pi replaces the command with the template content before sending it to the agent.
+
+## Template locations
+
+Pi loads prompt templates from these locations:
+
+| Location | Scope |
+|----------|-------|
+| `~/.pi/agent/prompts/*.md` | Global (all projects) |
+| `.pi/prompts/*.md` | Project-local |
+| `prompts/` in Pi packages | Via installed [packages](/packages) |
+
+You can also add paths in `settings.json`:
+
+```json
+{
+  "prompts": [
+    "/path/to/my-prompts/",
+    "/path/to/specific-template.md"
+  ]
+}
+```
+
+Use `--prompt-template <path>` on the CLI to load a template for a single run. Disable discovery entirely with `--no-prompt-templates`.
+
+<Note>
+Template discovery in `prompts/` directories is non-recursive. To load templates from subdirectories, add them explicitly via the `prompts` setting or a package manifest.
+</Note>
+
+## Template format
+
+Templates are Markdown files with optional YAML frontmatter:
+
+```markdown
+---
+description: Review staged git changes
+---
+Review the staged changes (`git diff --cached`). Focus on:
+- Bugs and logic errors
+- Security issues
+- Error handling gaps
+```
+
+- The **filename** becomes the command name. `review.md` becomes `/review`.
+- **`description`** is optional. If missing, the first non-empty line is used as the description in autocomplete.
+- **`argument-hint`** is optional. When set, it shows expected arguments in the autocomplete dropdown.
+
+### Argument hints
+
+Use `argument-hint` in frontmatter to show expected arguments when the user types `/`:
+
+```markdown
+---
+description: Review a pull request by URL
+argument-hint: "<PR-URL>"
+---
+Review the pull request at $1. Analyze the changes for bugs, security issues, and style.
+```
+
+This renders in the autocomplete dropdown as:
+
+```
+→ review-pr   <PR-URL>   — Review a pull request by URL
+```
+
+Use `<angle brackets>` for required arguments and `[square brackets]` for optional ones.
+
+## Template arguments
+
+Templates support positional arguments and slicing:
+
+| Syntax | Meaning |
+|--------|---------|
+| `$1`, `$2`, ... | Positional arguments |
+| `$@` or `$ARGUMENTS` | All arguments joined |
+| `${@:N}` | Arguments from position N (1-indexed) |
+| `${@:N:L}` | L arguments starting at position N |
+
+Example template (`~/.pi/agent/prompts/component.md`):
+
+```markdown
+---
+description: Create a React component
+---
+Create a React component named $1 with these features: $@
+```
+
+Usage:
+
+```
+/component Button "onClick handler" "disabled support"
+```
+
+Expands to:
+
+```
+Create a React component named Button with these features: onClick handler disabled support
+```
+
+## Using templates
+
+Type `/` in the editor to trigger autocomplete. Templates appear alongside skill commands and extension commands with their descriptions.
+
+```
+/review                           # Expands review.md
+/component Button                 # Expands with one argument
+/component Button "click handler" # Expands with multiple arguments
+```
+
+## Example: code review template
+
+Create `~/.pi/agent/prompts/review.md`:
+
+```markdown
+---
+description: Review code for bugs, security issues, and performance
+argument-hint: "[focus area]"
+---
+Review the code for:
+- Bugs and logic errors
+- Security vulnerabilities
+- Performance issues
+- Error handling gaps
+
+${@:1:1}
+```
+
+Then type `/review` in Pi's editor to expand it immediately.
+
+## Sharing templates
+
+Add a `prompts/` directory to a [Pi package](/packages) to share templates via npm or git:
+
+```json
+{
+  "name": "my-pi-package",
+  "keywords": ["pi-package"],
+  "pi": {
+    "prompts": ["./prompts"]
+  }
+}
+```
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Skills" href="/skills">
+    On-demand instruction packages the agent loads automatically.
+  </Card>
+  <Card title="Extensions" href="/extensions">
+    TypeScript modules for custom commands and tools.
+  </Card>
+  <Card title="Pi packages" href="/packages">
+    Bundle and share templates via npm or git.
+  </Card>
+</CardGroup>
